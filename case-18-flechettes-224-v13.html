@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Case n°18 • 224 Fléchettes 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #140812;
+            --bg-mid: #280d22;
+            --surface: rgba(38, 14, 34, 0.92);
+            --ink: #fff5f9;
+            --ink-muted: #e3b8cb;
+            --crimson: #e11d48;
+            --magenta: #ec4899;
+            --coral: #fb7185;
+            --gold: #fbbf24;
+            --gold-bright: #fde68a;
+            --border-glow: rgba(251, 191, 36, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(236, 72, 153, 0.28) 0%, transparent 46%),
+                radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.2) 0%, transparent 44%),
+                radial-gradient(circle at 50% 92%, rgba(225, 29, 72, 0.25) 0%, transparent 55%),
+                linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #190916 100%);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px 48px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(253, 230, 138, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-kicker {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.6px;
+            color: var(--gold-bright);
+            background: rgba(236, 72, 153, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.08;
+            background: linear-gradient(135deg, #ffffff 0%, var(--gold-bright) 55%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .page-sub {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            text-align: center;
+            max-width: 390px;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .options-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .option-bar {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .option-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--gold-bright);
+            padding-left: 4px;
+            white-space: nowrap;
+        }
+
+        .pill-group-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            flex: 1;
+        }
+
+        .pill-group-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            flex: 1;
+        }
+
+        .option-pill {
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--ink-muted);
+            border-radius: 10px;
+            padding: 6px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .option-pill.active {
+            background: linear-gradient(135deg, var(--crimson), var(--magenta), var(--gold));
+            border-color: var(--gold-bright);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45);
+        }
+
+        #gameView {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scoreboard {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(66, 17, 56, 0.95), rgba(34, 11, 30, 0.95));
+            border: 1.5px solid var(--gold);
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: grid;
+            grid-template-columns: 1.2fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 14px 34px rgba(225, 29, 72, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .score-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--ink-muted);
+            margin-bottom: 3px;
+        }
+
+        .score-remaining-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .score-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.55rem;
+            font-weight: 700;
+            line-height: 0.95;
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, var(--coral) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.2s ease;
+        }
+
+        .score-value.drop-pulse {
+            transform: scale(1.12);
+        }
+
+        .score-delta {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            border-radius: 8px;
+            padding: 2px 6px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .score-delta.show {
+            opacity: 1;
+        }
+
+        .score-progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            margin-top: 7px;
+            overflow: hidden;
+        }
+
+        .score-progress-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--crimson), var(--magenta), var(--gold));
+            transition: width 0.35s ease;
+        }
+
+        .score-center {
+            text-align: center;
+            padding: 0 8px;
+            border-left: 1px solid rgba(251, 191, 36, 0.25);
+            border-right: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        .mode-badge {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .finish-badge-sub {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-top: 2px;
+        }
+
+        .score-right {
+            text-align: right;
+        }
+
+        .last-hit {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .board-card {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.52);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .board-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 356px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        canvas#dartCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .turn-darts-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .dart-slot {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 12px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .dart-slot.active-slot {
+            border-color: var(--gold-bright);
+            background: rgba(236, 72, 153, 0.18);
+        }
+
+        .dart-slot-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ink-muted);
+        }
+
+        .dart-slot-val {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-top: 2px;
+            min-height: 1.2em;
+        }
+
+        .aim-hint {
+            font-size: 0.8rem;
+            color: var(--ink);
+            text-align: center;
+            min-height: 1.4em;
+            margin-bottom: 12px;
+        }
+
+        .controls-row {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-soft {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-accent {
+            flex: 1.35;
+            background: linear-gradient(135deg, var(--crimson), var(--magenta), var(--gold));
+            border: none;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.38);
+        }
+
+        .throws-strip {
+            width: 100%;
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            min-height: 26px;
+        }
+
+        .throw-chip {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(236, 72, 153, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: var(--ink);
+        }
+
+        /* VUE RÉCAPITULATIF RADAR */
+        .panel-card {
+            display: none;
+            width: 100%;
+            background: linear-gradient(160deg, #32102c 0%, #190817 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 24px;
+            padding: 20px 16px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58);
+            animation: revealPanel 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .panel-card.visible {
+            display: block;
+        }
+
+        @keyframes revealPanel {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-tag {
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .panel-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .panel-copy {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .session-bar {
+            background: rgba(16, 6, 15, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+
+        .session-bar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .session-bar-title {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold-bright);
+        }
+
+        .session-bar-sub {
+            font-size: 0.68rem;
+            color: var(--ink-muted);
+        }
+
+        .session-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .session-tab {
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .session-tab.active {
+            background: linear-gradient(135deg, var(--crimson), var(--magenta), var(--gold));
+            border-color: var(--gold-bright);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.38);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            border-radius: 14px;
+            padding: 9px 8px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1.1;
+        }
+
+        .stat-lbl {
+            font-size: 0.64rem;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .radar-stage {
+            background: rgba(16, 6, 15, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.36);
+            border-radius: 20px;
+            padding: 14px 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .radar-header-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .radar-step-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            background: rgba(236, 72, 153, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            border-radius: 999px;
+            padding: 4px 10px;
+            white-space: nowrap;
+        }
+
+        .radar-status-msg {
+            font-size: 0.75rem;
+            color: var(--ink);
+            font-weight: 600;
+            text-align: right;
+            flex: 1;
+        }
+
+        .radar-canvas-wrap {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        canvas#radarCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .radar-legend {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.68rem;
+            color: var(--ink-muted);
+            padding: 6px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .legend-grad {
+            flex: 1;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), rgba(236, 72, 153, 0.75), rgba(251, 191, 36, 1));
+        }
+
+        .reveal-section {
+            display: none;
+            margin-top: 8px;
+            margin-bottom: 14px;
+            animation: revealPanel 0.38s ease forwards;
+        }
+
+        .reveal-section.visible {
+            display: block;
+        }
+
+        .reveal-banner {
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .top5-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .top5-card {
+            background: linear-gradient(145deg, rgba(72, 18, 58, 0.9), rgba(31, 9, 27, 0.96));
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            border-radius: 14px;
+            padding: 11px 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .top5-card.rank-1 {
+            border-color: var(--gold-bright);
+            box-shadow: 0 6px 18px rgba(251, 191, 36, 0.2);
+        }
+
+        .top5-rank {
+            min-width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--crimson), var(--magenta), var(--gold));
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .top5-body {
+            flex: 1;
+        }
+
+        .top5-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+
+        .word-sector-tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .word-hits-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--coral);
+            background: rgba(251, 113, 133, 0.14);
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+
+        .word-phrase {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.38;
+        }
+
+        .btn-gold {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--crimson), var(--magenta), var(--gold));
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .btn-photo {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #f472b6;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(225, 29, 72, 0.28));
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.22);
+        }
+
+        .btn-pdf {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 12px;
+            border: 1.5px solid var(--gold-bright);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(236, 72, 153, 0.28));
+            color: var(--gold-bright);
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(251, 191, 36, 0.18);
+        }
+
+        .btn-outline {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .status-line {
+            margin-top: 4px;
+            font-size: 0.78rem;
+            color: var(--gold-bright);
+            text-align: center;
+            min-height: 1.2em;
+        }
+
+        /* MODALE APERÇU PHOTO POUR MOBILE (APPUI LONG -> ENREGISTRER DANS PHOTOS) */
+        .photo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 4, 9, 0.92);
+            z-index: 9999;
+            padding: 16px;
+            overflow-y: auto;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .photo-modal.open {
+            display: flex;
+        }
+
+        .photo-modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #240c20;
+            border: 1.5px solid var(--gold-bright);
+            border-radius: 20px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+        .photo-modal-tip {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .photo-modal-img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            margin-bottom: 12px;
+            display: block;
+            -webkit-touch-callout: default;
+        }
+
+        .photo-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="top-kicker">Calendrier • Case n°18</div>
+        <h1 class="page-title">224 • Fléchettes 3D</h1>
+        <p class="page-sub" id="subtitleText">3 fléchettes par lancer, 2 jauges, et finish double requis pour descendre à 0.</p>
+
+        <!-- VUE 1 : JEU -->
+        <section id="gameView">
+            <div class="options-stack">
+                <div class="option-bar" aria-label="Vitesse des jauges">
+                    <span class="option-label">Jauge :</span>
+                    <div class="pill-group-3">
+                        <button type="button" class="option-pill speed-pill" data-speed="facile">Facile</button>
+                        <button type="button" class="option-pill speed-pill active" data-speed="moyen">Moyen</button>
+                        <button type="button" class="option-pill speed-pill" data-speed="hard">Hard</button>
+                    </div>
+                </div>
+
+                <div class="option-bar" aria-label="Mode de finish">
+                    <span class="option-label">Finish :</span>
+                    <div class="pill-group-2">
+                        <button type="button" class="option-pill finish-pill active" data-finish="double">Finish Double</button>
+                        <button type="button" class="option-pill finish-pill" data-finish="simple">Finish Simple</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scoreboard">
+                <div>
+                    <div class="score-label">Score à descendre</div>
+                    <div class="score-remaining-wrap">
+                        <div class="score-value" id="remainingScore">224</div>
+                        <span class="score-delta" id="scoreDelta"></span>
+                    </div>
+                    <div class="score-progress-track">
+                        <div class="score-progress-bar" id="scoreProgressBar"></div>
+                    </div>
+                </div>
+                <div class="score-center">
+                    <div class="score-label">Lancer</div>
+                    <div class="mode-badge" id="turnCounter">Lancer #1 • Fléchette 1/3</div>
+                    <div class="finish-badge-sub" id="finishModeSub">Mode : Finish Double</div>
+                </div>
+                <div class="score-right">
+                    <div class="score-label">Dernier tir</div>
+                    <div class="last-hit" id="lastHit">—</div>
+                </div>
+            </div>
+
+            <div class="board-card">
+                <div class="board-wrap">
+                    <canvas id="dartCanvas" width="600" height="600"></canvas>
+                </div>
+
+                <div class="turn-darts-row">
+                    <div class="dart-slot active-slot" id="slot0">
+                        <div class="dart-slot-label">Fléchette 1</div>
+                        <div class="dart-slot-val" id="slotVal0">—</div>
+                    </div>
+                    <div class="dart-slot" id="slot1">
+                        <div class="dart-slot-label">Fléchette 2</div>
+                        <div class="dart-slot-val" id="slotVal1">—</div>
+                    </div>
+                    <div class="dart-slot" id="slot2">
+                        <div class="dart-slot-label">Fléchette 3</div>
+                        <div class="dart-slot-val" id="slotVal2">—</div>
+                    </div>
+                </div>
+
+                <p class="aim-hint" id="aimHint">Jauge 1/2 (haut/bas) : clique pour bloquer la ligne horizontale.</p>
+                <div class="controls-row">
+                    <button class="btn-soft" type="button" id="resetBtn">Recommencer</button>
+                    <button class="btn-accent" type="button" id="actionBtn">Bloquer jauge 1/2 (haut/bas)</button>
+                </div>
+                <div class="throws-strip" id="throwsStrip"></div>
+            </div>
+        </section>
+
+        <!-- VUE 2 : RÉCAPITULATIF RADAR, SESSION & TOP 5 -->
+        <article class="panel-card" id="endRecapView">
+            <div class="panel-tag">Récapitulatif Radar • Case n°18</div>
+            <h2 class="panel-title" id="congratsTitle">Bravo pour cette partie !</h2>
+
+            <div class="session-bar">
+                <div class="session-bar-head">
+                    <span class="session-bar-title">Parties de la session</span>
+                    <span class="session-bar-sub" id="sessionCountLabel">1 partie jouée</span>
+                </div>
+                <div class="session-tabs" id="sessionTabs"></div>
+            </div>
+
+            <p class="panel-copy" id="congratsDetail"></p>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num" id="statDarts">0</div>
+                    <div class="stat-lbl">Fléchettes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statTurns">0</div>
+                    <div class="stat-lbl">Lancers</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statBestTurn">0 pts</div>
+                    <div class="stat-lbl">Meilleur lancer (3 fl.)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statTopZone">—</div>
+                    <div class="stat-lbl">Zone + touchée</div>
+                </div>
+            </div>
+
+            <div class="radar-stage">
+                <div class="radar-header-row">
+                    <span class="radar-step-badge" id="radarStepBadge">Relecture...</span>
+                    <span class="radar-status-msg" id="radarStatusMsg">Préparation du radar de la partie</span>
+                </div>
+
+                <div class="radar-canvas-wrap">
+                    <canvas id="radarCanvas" width="680" height="680"></canvas>
+                </div>
+
+                <div class="radar-legend">
+                    <span>Peu touché</span>
+                    <div class="legend-grad"></div>
+                    <span>Très touché</span>
+                </div>
+            </div>
+
+            <button class="btn-gold" type="button" id="revealWordsBtn" disabled>
+                Reveal du Top 5 des mots (fin de l'animation...)
+            </button>
+
+            <div class="reveal-section" id="revealWordsSection">
+                <div class="reveal-banner" id="revealBannerTitle">Top 5 de tes zones les plus touchées</div>
+                <div class="top5-list" id="wordsGrid"></div>
+            </div>
+
+            <button class="btn-outline" type="button" id="replayRadarAnimBtn">Rejouer l'animation radar</button>
+            <button class="btn-outline" type="button" id="replayBtn">Rejouer une partie</button>
+
+            <div class="export-grid">
+                <button class="btn-photo" type="button" id="savePhotoBtn">Enregistrer en Photo</button>
+                <button class="btn-pdf" type="button" id="downloadPdfBtn">Télécharger le PDF</button>
+            </div>
+            <div class="status-line" id="recapStatus"></div>
+        </article>
+    </main>
+
+    <!-- MODALE IMAGE SOUVENIR POUR ENREGISTREMENT DIRECT DANS PHOTOS SUR IPHONE/ANDROID -->
+    <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Image souvenir à enregistrer">
+        <div class="photo-modal-box">
+            <p class="photo-modal-tip" id="photoModalTip">
+                Sur téléphone : maintiens ton doigt appuyé sur l'image ci-dessous puis choisis « Enregistrer dans Photos » (ou utilise le bouton Partager).
+            </p>
+            <img id="photoPreviewImg" class="photo-modal-img" alt="Récapitulatif souvenir fléchettes 224" />
+            <div class="photo-modal-actions">
+                <button type="button" class="btn-gold" id="sharePhotoNativeBtn" style="margin-bottom:0;">Partager / Photos</button>
+                <button type="button" class="btn-outline" id="closePhotoModalBtn" style="margin-bottom:0;">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('dartCanvas');
+        const ctx = canvas.getContext('2d');
+        const radarCanvas = document.getElementById('radarCanvas');
+        const rctx = radarCanvas.getContext('2d');
+
+        const gameView = document.getElementById('gameView');
+        const endRecapView = document.getElementById('endRecapView');
+
+        const subtitleText = document.getElementById('subtitleText');
+        const remainingEl = document.getElementById('remainingScore');
+        const scoreDeltaEl = document.getElementById('scoreDelta');
+        const scoreProgressBar = document.getElementById('scoreProgressBar');
+        const turnCounterEl = document.getElementById('turnCounter');
+        const finishModeSub = document.getElementById('finishModeSub');
+        const lastHitEl = document.getElementById('lastHit');
+        const aimHintEl = document.getElementById('aimHint');
+        const throwsStrip = document.getElementById('throwsStrip');
+        const actionBtn = document.getElementById('actionBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const congratsTitle = document.getElementById('congratsTitle');
+        const congratsDetail = document.getElementById('congratsDetail');
+        const sessionCountLabel = document.getElementById('sessionCountLabel');
+        const sessionTabs = document.getElementById('sessionTabs');
+        const statDarts = document.getElementById('statDarts');
+        const statTurns = document.getElementById('statTurns');
+        const statBestTurn = document.getElementById('statBestTurn');
+        const statTopZone = document.getElementById('statTopZone');
+
+        const radarStepBadge = document.getElementById('radarStepBadge');
+        const radarStatusMsg = document.getElementById('radarStatusMsg');
+        const revealWordsBtn = document.getElementById('revealWordsBtn');
+        const revealWordsSection = document.getElementById('revealWordsSection');
+        const revealBannerTitle = document.getElementById('revealBannerTitle');
+        const wordsGrid = document.getElementById('wordsGrid');
+        const replayRadarAnimBtn = document.getElementById('replayRadarAnimBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const savePhotoBtn = document.getElementById('savePhotoBtn');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const recapStatus = document.getElementById('recapStatus');
+
+        const photoModal = document.getElementById('photoModal');
+        const photoPreviewImg = document.getElementById('photoPreviewImg');
+        const sharePhotoNativeBtn = document.getElementById('sharePhotoNativeBtn');
+        const closePhotoModalBtn = document.getElementById('closePhotoModalBtn');
+
+        const sectors = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+        const CX = 300;
+        const CY = 300;
+
+        const R_BOARD_EDGE = 266;
+        const R_DOUBLE_OUT = 222;
+        const R_DOUBLE_IN = 198;
+        const R_TRIPLE_OUT = 136;
+        const R_TRIPLE_IN = 112;
+        const R_OUTER_BULL = 38;
+        const R_INNER_BULL = 16;
+
+        const GAUGE_MIN = CX - R_DOUBLE_OUT * 1.04;
+        const GAUGE_MAX = CX + R_DOUBLE_OUT * 1.04;
+        const GAUGE_SPAN = GAUGE_MAX - GAUGE_MIN;
+
+        const levelSpeeds = {
+            facile: { upDown: 1.15 * 0.72, leftRight: 1.15 * 0.72 * 0.68 },
+            moyen: { upDown: 1.15 * 1.0, leftRight: 1.15 * 1.0 * 0.68 },
+            hard: { upDown: 1.15 * 1.38, leftRight: 1.15 * 1.38 * 0.68 }
+        };
+        let currentSpeedKey = 'moyen';
+        let finishMode = 'double';
+
+        const sweetWordsByValue = {
+            '20': 'Tu es une magnifique personne.',
+            '1': 'Ton sourire illumine même les journées grisâtres.',
+            '18': 'J\'adore la douceur de ta présence à mes côtés.',
+            '4': 'Tu as un cœur énorme et tellement attachant.',
+            '13': 'Avec toi, chaque moment simple devient spécial.',
+            '6': 'Ton rire est l\'un de mes endroits préférés.',
+            '10': 'Tu mérites tout le bonheur du monde.',
+            '15': 'J\'aime ta façon d\'être vraie, drôle et tendre.',
+            '2': 'Près de toi, tout est plus apaisant.',
+            '17': 'Tu rends mes journées beaucoup plus belles.',
+            '3': 'Ta gentillesse et ton attention me touchent toujours.',
+            '19': 'J\'ai tellement de chance de t\'avoir dans ma vie.',
+            '7': 'Tu es une pépite rare, unique et précieuse.',
+            '16': 'J\'aime chaque détail qui fait que c\'est toi.',
+            '8': 'Ta lumière rend tout plus doux autour de toi.',
+            '11': 'Merci d\'être toi, tout simplement.',
+            '14': 'Tu as une énergie qui fait du bien au cœur.',
+            '9': 'Je souris rien qu\'en pensant à nos moments ensemble.',
+            '12': 'Tu es un vrai rayon de soleil.',
+            '5': 'Mon petit cœur fond toujours un peu plus avec toi.',
+            '25': 'Au centre de mes pensées, il y a toujours toi.',
+            '50': 'En plein dans le mille : tu es mon coup de cœur.'
+        };
+
+        let remaining = 224;
+        let turnStartRemaining = 224;
+        let turnNumber = 1;
+        let totalDartsThrown = 0;
+        let currentTurnDarts = [];
+        let activeDartsOnBoard = [];
+        let flyingDart = null;
+        let turnBanner = null;
+        let turnBannerTimer = null;
+        let completedTurnsLog = [];
+        let validTurnTotals = [];
+        let allThrownHistory = [];
+        let gameWon = false;
+
+        let gaugeStep = 'g1';
+        let g1Val = 0.5;
+        let g2Val = 0.5;
+        let lockedY = null;
+        let lockedX = null;
+        let g1Dir = 1;
+        let g2Dir = 1;
+
+        let sessionGames = [];
+        let activeRecapViewKey = 0;
+
+        let radarAnimTimer = null;
+        let radarRevealedCount = 0;
+        let radarCounts = {};
+        let latestSouvenirBlob = null;
+
+        function updateFinishModeUI() {
+            const isDouble = finishMode === 'double';
+            finishModeSub.textContent = isDouble ? 'Mode : Finish Double' : 'Mode : Finish Simple';
+            subtitleText.textContent = isDouble
+                ? '3 fléchettes par lancer, 2 jauges, et finish double requis pour descendre à 0.'
+                : '3 fléchettes par lancer, 2 jauges, et finish simple (score restant de 1 autorisé).';
+        }
+
+        function updateScoreDisplay(ptsDropped, customDeltaText) {
+            remainingEl.textContent = String(remaining);
+            const pct = Math.max(0, Math.min(100, (remaining / 224) * 100));
+            scoreProgressBar.style.width = `${pct}%`;
+
+            if (customDeltaText) {
+                scoreDeltaEl.textContent = customDeltaText;
+                scoreDeltaEl.style.color = '#fb7185';
+                scoreDeltaEl.style.background = 'rgba(225, 29, 72, 0.2)';
+                scoreDeltaEl.style.borderColor = 'rgba(251, 113, 133, 0.55)';
+                scoreDeltaEl.classList.add('show');
+                setTimeout(() => scoreDeltaEl.classList.remove('show'), 1500);
+                return;
+            }
+
+            if (typeof ptsDropped === 'number' && ptsDropped > 0) {
+                scoreDeltaEl.textContent = `-${ptsDropped}`;
+                scoreDeltaEl.style.color = '#4ade80';
+                scoreDeltaEl.style.background = 'rgba(74, 222, 128, 0.14)';
+                scoreDeltaEl.style.borderColor = 'rgba(74, 222, 128, 0.4)';
+                scoreDeltaEl.classList.add('show');
+                remainingEl.classList.add('drop-pulse');
+                setTimeout(() => {
+                    remainingEl.classList.remove('drop-pulse');
+                    scoreDeltaEl.classList.remove('show');
+                }, 1200);
+            }
+        }
+
+        function draw3DDartboard() {
+            ctx.clearRect(0, 0, 600, 600);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(CX + 10, CY + 14, R_BOARD_EDGE + 4, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+            ctx.filter = 'blur(10px)';
+            ctx.fill();
+            ctx.restore();
+
+            const outerRingGrad = ctx.createRadialGradient(CX - 55, CY - 65, R_DOUBLE_OUT, CX, CY, R_BOARD_EDGE + 6);
+            outerRingGrad.addColorStop(0, '#1d1621');
+            outerRingGrad.addColorStop(0.75, '#110c14');
+            outerRingGrad.addColorStop(1, '#08050a');
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_BOARD_EDGE + 4, 0, Math.PI * 2);
+            ctx.fillStyle = outerRingGrad;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_DOUBLE_OUT, 0, Math.PI * 2);
+            ctx.fillStyle = '#170714';
+            ctx.fill();
+
+            const step = (Math.PI * 2) / 20;
+            const startOffset = -Math.PI / 2 - step / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const a0 = startOffset + i * step;
+                const a1 = a0 + step;
+                const even = i % 2 === 0;
+
+                const singleBase = even ? '#1c1922' : '#f7efe6';
+                const ringBase = even ? '#dc2626' : '#16a34a';
+
+                draw3DSector(a0, a1, R_TRIPLE_OUT, R_DOUBLE_IN, singleBase, even);
+                draw3DSector(a0, a1, R_DOUBLE_IN, R_DOUBLE_OUT, ringBase, !even);
+                draw3DSector(a0, a1, R_OUTER_BULL, R_TRIPLE_IN, singleBase, even);
+                draw3DSector(a0, a1, R_TRIPLE_IN, R_TRIPLE_OUT, ringBase, !even);
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.62)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(CX + Math.cos(a0) * R_INNER_BULL, CY + Math.sin(a0) * R_INNER_BULL);
+                ctx.lineTo(CX + Math.cos(a0) * R_DOUBLE_OUT, CY + Math.sin(a0) * R_DOUBLE_OUT);
+                ctx.stroke();
+                ctx.restore();
+
+                const mid = (a0 + a1) / 2;
+                const rLabel = (R_DOUBLE_OUT + R_BOARD_EDGE) / 2;
+                ctx.save();
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(sectors[i]), CX + Math.cos(mid) * rLabel, CY + Math.sin(mid) * rLabel);
+                ctx.restore();
+            }
+
+            [R_DOUBLE_OUT, R_DOUBLE_IN, R_TRIPLE_OUT, R_TRIPLE_IN, R_OUTER_BULL].forEach((rad) => {
+                ctx.beginPath();
+                ctx.arc(CX, CY, rad, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.58)';
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+            });
+
+            const bullGrad = ctx.createRadialGradient(CX - 6, CY - 6, 2, CX, CY, R_OUTER_BULL);
+            bullGrad.addColorStop(0, '#22c55e');
+            bullGrad.addColorStop(1, '#15803d');
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_OUTER_BULL, 0, Math.PI * 2);
+            ctx.fillStyle = bullGrad;
+            ctx.fill();
+
+            const innerGrad = ctx.createRadialGradient(CX - 3, CY - 3, 1, CX, CY, R_INNER_BULL);
+            innerGrad.addColorStop(0, '#f87171');
+            innerGrad.addColorStop(0.6, '#dc2626');
+            innerGrad.addColorStop(1, '#991b1b');
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_INNER_BULL, 0, Math.PI * 2);
+            ctx.fillStyle = innerGrad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_INNER_BULL, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            const sheen = ctx.createRadialGradient(CX - 90, CY - 100, 10, CX - 35, CY - 35, R_BOARD_EDGE);
+            sheen.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
+            sheen.addColorStop(0.6, 'rgba(255, 255, 255, 0.02)');
+            sheen.addColorStop(1, 'rgba(0, 0, 0, 0.24)');
+            ctx.beginPath();
+            ctx.arc(CX, CY, R_BOARD_EDGE + 4, 0, Math.PI * 2);
+            ctx.fillStyle = sheen;
+            ctx.fill();
+
+            activeDartsOnBoard.forEach((d) => drawDartAtPoint(d.x, d.y, d.label));
+
+            if (flyingDart) {
+                const p = flyingDart.t;
+                const curX = flyingDart.startX + (flyingDart.endX - flyingDart.startX) * p;
+                const curY = flyingDart.startY + (flyingDart.endY - flyingDart.startY) * p;
+                drawDartAtPoint(curX, curY, '');
+            }
+
+            if (!gameWon && !flyingDart && !turnBanner) {
+                drawVisualGaugesOnTarget();
+            }
+
+            if (turnBanner) {
+                drawCenterBanner(turnBanner);
+            }
+        }
+
+        function drawCenterBanner(banner) {
+            const isBust = banner.mode === 'bust';
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(CX - 134, CY - 54, 268, 108, 22);
+            ctx.fillStyle = isBust ? 'rgba(65, 6, 22, 0.96)' : 'rgba(20, 6, 18, 0.94)';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = isBust ? '#fb7185' : '#fde68a';
+            ctx.stroke();
+
+            ctx.fillStyle = isBust ? '#fda4af' : '#f472b6';
+            ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(isBust ? 'BUST • SCORE REMIS AU DÉBUT DU LANCER' : 'TOTAL DES 3 FLÉCHETTES', CX, CY - 20);
+
+            ctx.fillStyle = isBust ? '#ffffff' : '#fde68a';
+            ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(banner.title, CX, CY + 16);
+
+            if (banner.detail) {
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(banner.detail, CX, CY + 41);
+            }
+            ctx.restore();
+        }
+
+        function draw3DSector(a0, a1, rIn, rOut, baseHex, darkSide) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(CX, CY, rOut, a0, a1);
+            ctx.arc(CX, CY, rIn, a1, a0, true);
+            ctx.closePath();
+            ctx.fillStyle = baseHex;
+            ctx.fill();
+
+            ctx.fillStyle = darkSide ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.05)';
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawDartAtPoint(x, y, labelText) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            ctx.beginPath();
+            ctx.ellipse(8, 10, 12, 4.5, 0.55, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+            ctx.fill();
+
+            ctx.rotate(-0.55);
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(8, -6);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4.2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-21, 17);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ec4899';
+            ctx.beginPath();
+            ctx.moveTo(-17, 14);
+            ctx.lineTo(-32, 11);
+            ctx.lineTo(-25, 22);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.moveTo(-19, 16);
+            ctx.lineTo(-27, 30);
+            ctx.lineTo(-15, 24);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.restore();
+
+            if (labelText) {
+                ctx.save();
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = 'rgba(15, 6, 14, 0.85)';
+                ctx.lineWidth = 3;
+                ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.strokeText(labelText, x, y - 16);
+                ctx.fillText(labelText, x, y - 16);
+                ctx.restore();
+            }
+        }
+
+        function drawVisualGaugesOnTarget() {
+            const curY = GAUGE_MIN + g1Val * GAUGE_SPAN;
+            const curX = GAUGE_MIN + g2Val * GAUGE_SPAN;
+
+            const yLine = lockedY !== null ? lockedY : curY;
+            const xLine = gaugeStep === 'g2' ? curX : CX;
+
+            ctx.save();
+            ctx.strokeStyle = gaugeStep === 'g1' ? '#fde68a' : 'rgba(253, 230, 138, 0.55)';
+            ctx.lineWidth = gaugeStep === 'g1' ? 2.8 : 1.8;
+            ctx.setLineDash([6, 5]);
+            ctx.beginPath();
+            ctx.moveTo(GAUGE_MIN, yLine);
+            ctx.lineTo(GAUGE_MAX, yLine);
+            ctx.stroke();
+
+            ctx.strokeStyle = gaugeStep === 'g2' ? '#f472b6' : 'rgba(244, 114, 182, 0.25)';
+            ctx.lineWidth = gaugeStep === 'g2' ? 2.8 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(xLine, GAUGE_MIN);
+            ctx.lineTo(xLine, GAUGE_MAX);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.6;
+            const rCross = 13;
+            ctx.beginPath();
+            ctx.moveTo(xLine - rCross, yLine);
+            ctx.lineTo(xLine + rCross, yLine);
+            ctx.moveTo(xLine, yLine - rCross);
+            ctx.lineTo(xLine, yLine + rCross);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(xLine, yLine, 6, 0, Math.PI * 2);
+            ctx.fillStyle = gaugeStep === 'g2' ? '#ec4899' : '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function evaluateHit(x, y) {
+            const dx = x - CX;
+            const dy = y - CY;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > R_DOUBLE_OUT) {
+                return { pts: 0, isDouble: false, label: '0 (hors cible)', zoneKey: 'out', zoneLabel: 'Hors cible' };
+            }
+            if (dist <= R_INNER_BULL) {
+                return { pts: 50, isDouble: true, label: 'DBull (50)', zoneKey: '50', zoneLabel: '50 (DBull)' };
+            }
+            if (dist <= R_OUTER_BULL) {
+                return { pts: 25, isDouble: false, label: '25', zoneKey: '25', zoneLabel: '25 (Bull)' };
+            }
+
+            const step = (Math.PI * 2) / 20;
+            const startOffset = -Math.PI / 2 - step / 2;
+            let angle = Math.atan2(dy, dx) - startOffset;
+            while (angle < 0) angle += Math.PI * 2;
+            while (angle >= Math.PI * 2) angle -= Math.PI * 2;
+
+            const idx = Math.floor(angle / step) % 20;
+            const baseVal = sectors[idx];
+
+            if (dist >= R_TRIPLE_IN && dist <= R_TRIPLE_OUT) {
+                return { pts: baseVal * 3, isDouble: false, label: `T${baseVal} (${baseVal * 3})`, zoneKey: String(baseVal), zoneLabel: `${baseVal}` };
+            }
+            if (dist >= R_DOUBLE_IN && dist <= R_DOUBLE_OUT) {
+                return { pts: baseVal * 2, isDouble: true, label: `D${baseVal} (${baseVal * 2})`, zoneKey: String(baseVal), zoneLabel: `${baseVal}` };
+            }
+            return { pts: baseVal, isDouble: false, label: `${baseVal}`, zoneKey: String(baseVal), zoneLabel: `${baseVal}` };
+        }
+
+        function clearTurnBannerAndDarts() {
+            if (turnBannerTimer) {
+                clearTimeout(turnBannerTimer);
+                turnBannerTimer = null;
+            }
+            turnBanner = null;
+            activeDartsOnBoard = [];
+            currentTurnDarts = [];
+            turnStartRemaining = remaining;
+            updateTurnSlotsDom();
+            updateTurnCounterDom();
+            draw3DDartboard();
+        }
+
+        function triggerBustTurn(hitLabel, bustReasonText) {
+            remaining = turnStartRemaining;
+            updateScoreDisplay(0, `BUST → ${remaining}`);
+            lastHitEl.textContent = `${hitLabel} (BUST)`;
+
+            currentTurnDarts.push({ label: `${hitLabel} (BUST)`, pts: 0, bust: true });
+            updateTurnSlotsDom();
+            completedTurnsLog.push(`Lancer #${turnNumber} (BUST → ${remaining}): ${currentTurnDarts.map((d) => d.label).join(' + ')}`);
+            renderThrowsStrip();
+
+            turnBanner = {
+                mode: 'bust',
+                title: 'BUST !',
+                detail: bustReasonText || `Score remis à ${remaining} pts`
+            };
+            turnNumber += 1;
+            aimHintEl.textContent = `BUST ! Score remis à ${remaining} pts (début du lancer).`;
+            draw3DDartboard();
+
+            turnBannerTimer = setTimeout(() => {
+                clearTurnBannerAndDarts();
+                if (!gameWon) {
+                    aimHintEl.textContent = `Reste ${remaining} — Lancer #${turnNumber} prêt.`;
+                }
+            }, 3500);
+        }
+
+        function triggerDartAnimation(targetX, targetY) {
+            if (turnBanner) {
+                clearTurnBannerAndDarts();
+            }
+
+            flyingDart = {
+                startX: targetX,
+                startY: targetY + 48,
+                endX: targetX,
+                endY: targetY,
+                t: 0
+            };
+        }
+
+        function settleDartAt(targetX, targetY) {
+            const dartIndexInTurn = currentTurnDarts.length + 1;
+            totalDartsThrown += 1;
+            const hit = evaluateHit(targetX, targetY);
+            activeDartsOnBoard.push({ x: targetX, y: targetY, label: hit.label });
+
+            allThrownHistory.push({
+                turn: turnNumber,
+                dartInTurn: dartIndexInTurn,
+                x: targetX,
+                y: targetY,
+                pts: hit.pts,
+                isDouble: hit.isDouble,
+                label: hit.label,
+                zoneKey: hit.zoneKey,
+                zoneLabel: hit.zoneLabel
+            });
+
+            const nextRem = remaining - hit.pts;
+
+            if (nextRem < 0) {
+                triggerBustTurn(hit.label, `Dépassement (${remaining} - ${hit.pts}) → retour ${turnStartRemaining}`);
+                return;
+            }
+
+            if (finishMode === 'double') {
+                if (nextRem === 1) {
+                    triggerBustTurn(hit.label, `Reste 1 interdit en Finish Double → retour ${turnStartRemaining}`);
+                    return;
+                }
+                if (nextRem === 0 && !hit.isDouble) {
+                    triggerBustTurn(hit.label, `0 requis sur un DOUBLE → retour ${turnStartRemaining}`);
+                    return;
+                }
+            }
+
+            if (nextRem === 0) {
+                const droppedPts = hit.pts;
+                remaining = 0;
+                updateScoreDisplay(droppedPts);
+                lastHitEl.textContent = hit.label;
+                currentTurnDarts.push({ label: hit.label, pts: hit.pts, bust: false });
+                updateTurnSlotsDom();
+                const sum3 = currentTurnDarts.reduce((acc, d) => acc + d.pts, 0);
+                validTurnTotals.push({ turn: turnNumber, total: sum3, darts: currentTurnDarts.map((d) => d.label) });
+                completedTurnsLog.push(`Lancer #${turnNumber} (${sum3} pts): ${currentTurnDarts.map((d) => d.label).join(' + ')}`);
+                renderThrowsStrip();
+                gameWon = true;
+                registerCompletedGameAndShowRecap();
+                return;
+            }
+
+            const droppedPts = hit.pts;
+            remaining = nextRem;
+            updateScoreDisplay(droppedPts);
+            lastHitEl.textContent = hit.label;
+
+            if (finishMode === 'double') {
+                aimHintEl.textContent = `Reste ${remaining} — finish double requis (pas de reste 1).`;
+            } else {
+                aimHintEl.textContent = remaining === 1
+                    ? `Reste 1 — autorisé en finish simple, vise 1 point pour finir.`
+                    : `Reste ${remaining} — finish simple actif (reste 1 autorisé).`;
+            }
+
+            currentTurnDarts.push({ label: hit.label, pts: hit.pts, bust: false });
+            updateTurnSlotsDom();
+
+            if (currentTurnDarts.length === 3) {
+                const sum3 = currentTurnDarts.reduce((acc, d) => acc + d.pts, 0);
+                validTurnTotals.push({ turn: turnNumber, total: sum3, darts: currentTurnDarts.map((d) => d.label) });
+                completedTurnsLog.push(`Lancer #${turnNumber} (${sum3} pts): ${currentTurnDarts.map((d) => d.label).join(' + ')}`);
+                renderThrowsStrip();
+
+                turnBanner = {
+                    mode: 'total',
+                    title: `${sum3} pts`,
+                    detail: `Reste ${remaining} pts`
+                };
+                turnNumber += 1;
+                aimHintEl.textContent = `Total des 3 fléchettes : ${sum3} pts — disparition dans 3,5 s...`;
+                draw3DDartboard();
+
+                turnBannerTimer = setTimeout(() => {
+                    clearTurnBannerAndDarts();
+                    if (!gameWon) {
+                        aimHintEl.textContent = `Reste ${remaining} — Lancer #${turnNumber} prêt.`;
+                    }
+                }, 3500);
+            } else {
+                updateTurnCounterDom();
+            }
+        }
+
+        function updateTurnSlotsDom() {
+            for (let i = 0; i < 3; i++) {
+                const slotEl = document.getElementById(`slot${i}`);
+                const valEl = document.getElementById(`slotVal${i}`);
+                slotEl.classList.toggle('active-slot', i === currentTurnDarts.length);
+                valEl.textContent = currentTurnDarts[i] ? currentTurnDarts[i].label : '—';
+            }
+        }
+
+        function updateTurnCounterDom() {
+            const dartNum = currentTurnDarts.length + 1;
+            turnCounterEl.textContent = `Lancer #${turnNumber} • Fléchette ${dartNum}/3`;
+        }
+
+        function renderThrowsStrip() {
+            throwsStrip.innerHTML = '';
+            completedTurnsLog.slice(-6).forEach((entry) => {
+                const chip = document.createElement('span');
+                chip.className = 'throw-chip';
+                chip.textContent = entry;
+                throwsStrip.appendChild(chip);
+            });
+        }
+
+        function handleGaugeClick() {
+            if (gameWon || flyingDart) return;
+            if (turnBanner) {
+                clearTurnBannerAndDarts();
+            }
+
+            if (gaugeStep === 'g1') {
+                lockedY = GAUGE_MIN + g1Val * GAUGE_SPAN;
+                gaugeStep = 'g2';
+                actionBtn.textContent = 'Bloquer jauge 2/2 (droite/gauche)';
+                aimHintEl.textContent = 'Jauge 2/2 (droite/gauche) : clique pour bloquer et envoyer la fléchette.';
+            } else {
+                lockedX = GAUGE_MIN + g2Val * GAUGE_SPAN;
+                const finalX = lockedX;
+                const finalY = lockedY !== null ? lockedY : (GAUGE_MIN + g1Val * GAUGE_SPAN);
+                gaugeStep = 'g1';
+                lockedY = null;
+                lockedX = null;
+                actionBtn.textContent = 'Bloquer jauge 1/2 (haut/bas)';
+                triggerDartAnimation(finalX, finalY);
+            }
+        }
+
+        let lastTime = performance.now();
+        function loop(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+            const speeds = levelSpeeds[currentSpeedKey] || levelSpeeds.moyen;
+
+            if (!gameWon && gameView.style.display !== 'none') {
+                if (flyingDart) {
+                    flyingDart.t += dt * 4.5;
+                    if (flyingDart.t >= 1) {
+                        const ex = flyingDart.endX;
+                        const ey = flyingDart.endY;
+                        flyingDart = null;
+                        settleDartAt(ex, ey);
+                    }
+                } else if (!turnBanner) {
+                    if (gaugeStep === 'g1') {
+                        g1Val += g1Dir * dt * speeds.upDown;
+                        if (g1Val >= 1) { g1Val = 1; g1Dir = -1; }
+                        if (g1Val <= 0) { g1Val = 0; g1Dir = 1; }
+                    } else {
+                        g2Val += g2Dir * dt * speeds.leftRight;
+                        if (g2Val >= 1) { g2Val = 1; g2Dir = -1; }
+                        if (g2Val <= 0) { g2Val = 0; g2Dir = 1; }
+                    }
+                }
+                draw3DDartboard();
+            }
+            requestAnimationFrame(loop);
+        }
+
+        // --- SESSION, RADAR DE RÉCAPITULATIF & TOP 5 DES MOTS ---
+        function getGlobalHistory() {
+            const merged = [];
+            sessionGames.forEach((g) => {
+                g.history.forEach((item) => {
+                    merged.push({
+                        ...item,
+                        gameIndex: g.gameIndex
+                    });
+                });
+            });
+            return merged;
+        }
+
+        function getBestTurnScoreForGame(g) {
+            if (!g || !g.turnTotals || g.turnTotals.length === 0) return 0;
+            return Math.max(...g.turnTotals.map((t) => t.total));
+        }
+
+        function getGlobalBestTurnInfo() {
+            let bestScore = 0;
+            let bestDetail = '';
+            sessionGames.forEach((g) => {
+                (g.turnTotals || []).forEach((t) => {
+                    if (t.total > bestScore) {
+                        bestScore = t.total;
+                        bestDetail = `Partie #${g.gameIndex} • ${t.darts.join(' + ')}`;
+                    }
+                });
+            });
+            return { bestScore, bestDetail };
+        }
+
+        function getActiveHistoryAndMeta() {
+            if (activeRecapViewKey === 'global') {
+                const hist = getGlobalHistory();
+                const totalDarts = sessionGames.reduce((acc, g) => acc + g.dartsCount, 0);
+                const totalTurns = sessionGames.reduce((acc, g) => acc + g.turnsCount, 0);
+                const bestTurnInfo = getGlobalBestTurnInfo();
+                return {
+                    isGlobal: true,
+                    title: `Récapitulatif global (${sessionGames.length} parties)`,
+                    detail: `Cumul de ${totalDarts} fléchettes sur ${totalTurns} lancers sur tes ${sessionGames.length} parties de la session.`,
+                    dartsCount: totalDarts,
+                    turnsCount: totalTurns,
+                    bestTurnScore: bestTurnInfo.bestScore,
+                    history: hist
+                };
+            }
+
+            const g = sessionGames[activeRecapViewKey] || sessionGames[sessionGames.length - 1];
+            const modeLabel = g.finishMode === 'double' ? 'finish double' : 'finish simple';
+            return {
+                isGlobal: false,
+                title: `Partie #${g.gameIndex} terminée !`,
+                detail: `224 tombés en ${modeLabel} en ${g.dartsCount} fléchettes sur ${g.turnsCount} lancer(s).`,
+                dartsCount: g.dartsCount,
+                turnsCount: g.turnsCount,
+                bestTurnScore: getBestTurnScoreForGame(g),
+                history: g.history
+            };
+        }
+
+        function computeZoneCountsUpTo(historyArr, count) {
+            const counts = {};
+            sectors.forEach((s) => { counts[String(s)] = 0; });
+            counts['25'] = 0;
+            counts['50'] = 0;
+
+            for (let i = 0; i < Math.min(count, historyArr.length); i++) {
+                const item = historyArr[i];
+                if (item.zoneKey && item.zoneKey !== 'out') {
+                    counts[item.zoneKey] = (counts[item.zoneKey] || 0) + 1;
+                }
+            }
+            return counts;
+        }
+
+        function getTopZone(counts) {
+            let bestKey = '—';
+            let bestVal = 0;
+            Object.keys(counts).forEach((k) => {
+                if (counts[k] > bestVal) {
+                    bestVal = counts[k];
+                    bestKey = k === '50' ? 'DBull' : (k === '25' ? '25' : `${k}`);
+                }
+            });
+            return bestVal > 0 ? `${bestKey} (${bestVal}x)` : '—';
+        }
+
+        function getTop5Zones(counts) {
+            const orderedKeys = [...sectors.map((s) => String(s)), '25', '50'];
+            const hitEntries = orderedKeys
+                .map((k) => ({ key: k, count: counts[k] || 0 }))
+                .filter((e) => e.count > 0)
+                .sort((a, b) => b.count - a.count);
+
+            return hitEntries.slice(0, 5);
+        }
+
+        function heatColorForRatio(ratio) {
+            if (ratio <= 0) return 'rgba(255, 255, 255, 0.04)';
+            if (ratio < 0.35) return `rgba(56, 189, 248, ${0.22 + ratio * 0.9})`;
+            if (ratio < 0.72) return `rgba(236, 72, 153, ${0.35 + ratio * 0.65})`;
+            return `rgba(251, 191, 36, ${0.55 + ratio * 0.42})`;
+        }
+
+        function renderRadarIntoContext(targetCtx, W, H, historyArr, visibleCount, counts, includeSweep) {
+            const rcx = W / 2;
+            const rcy = H / 2;
+            const scale = W / 600;
+
+            targetCtx.clearRect(0, 0, W, H);
+
+            targetCtx.save();
+            [90, 165, 240, 290].forEach((rr) => {
+                targetCtx.beginPath();
+                targetCtx.arc(rcx, rcy, rr * (W / 680), 0, Math.PI * 2);
+                targetCtx.strokeStyle = 'rgba(253, 230, 138, 0.14)';
+                targetCtx.lineWidth = 1.5;
+                targetCtx.setLineDash([5, 6]);
+                targetCtx.stroke();
+            });
+            targetCtx.setLineDash([]);
+
+            if (includeSweep) {
+                const sweepAngle = ((performance.now() / 1600) % 1) * Math.PI * 2;
+                const sweepGrad = targetCtx.createRadialGradient(rcx, rcy, 10, rcx, rcy, 315 * (W / 680));
+                sweepGrad.addColorStop(0, 'rgba(236, 72, 153, 0.14)');
+                sweepGrad.addColorStop(1, 'rgba(236, 72, 153, 0)');
+                targetCtx.beginPath();
+                targetCtx.moveTo(rcx, rcy);
+                targetCtx.arc(rcx, rcy, 315 * (W / 680), sweepAngle - 0.35, sweepAngle);
+                targetCtx.closePath();
+                targetCtx.fillStyle = sweepGrad;
+                targetCtx.fill();
+            }
+            targetCtx.restore();
+
+            const maxCount = Math.max(1, ...Object.values(counts));
+            const step = (Math.PI * 2) / 20;
+            const startOffset = -Math.PI / 2 - step / 2;
+
+            targetCtx.save();
+            targetCtx.beginPath();
+            targetCtx.arc(rcx, rcy, R_BOARD_EDGE * scale, 0, Math.PI * 2);
+            targetCtx.fillStyle = '#140713';
+            targetCtx.fill();
+            targetCtx.lineWidth = 2.4;
+            targetCtx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+            targetCtx.stroke();
+            targetCtx.restore();
+
+            for (let i = 0; i < 20; i++) {
+                const a0 = startOffset + i * step;
+                const a1 = a0 + step;
+                const secVal = sectors[i];
+                const c = counts[String(secVal)] || 0;
+                const ratio = c / maxCount;
+                const fillCol = heatColorForRatio(ratio);
+
+                targetCtx.save();
+                targetCtx.beginPath();
+                targetCtx.arc(rcx, rcy, R_DOUBLE_OUT * scale, a0, a1);
+                targetCtx.arc(rcx, rcy, R_OUTER_BULL * scale, a1, a0, true);
+                targetCtx.closePath();
+                targetCtx.fillStyle = fillCol;
+                targetCtx.fill();
+                targetCtx.strokeStyle = ratio >= 0.7 ? '#fde68a' : 'rgba(253, 230, 138, 0.38)';
+                targetCtx.lineWidth = ratio >= 0.7 ? 2.2 : 1.2;
+                targetCtx.stroke();
+                targetCtx.restore();
+
+                targetCtx.save();
+                targetCtx.beginPath();
+                targetCtx.arc(rcx, rcy, R_DOUBLE_OUT * scale, a0, a1);
+                targetCtx.arc(rcx, rcy, R_DOUBLE_IN * scale, a1, a0, true);
+                targetCtx.closePath();
+                targetCtx.fillStyle = c > 0 ? heatColorForRatio(Math.min(1, ratio + 0.15)) : 'rgba(255,255,255,0.02)';
+                targetCtx.fill();
+                targetCtx.restore();
+
+                const mid = (a0 + a1) / 2;
+                const rLabel = ((R_DOUBLE_OUT + R_BOARD_EDGE) / 2) * scale;
+                targetCtx.save();
+                targetCtx.fillStyle = c > 0 ? '#fde68a' : '#e3b8cb';
+                const fSize = Math.round((c > 0 ? 18 : 16) * (W / 680));
+                targetCtx.font = `${c > 0 ? 800 : 700} ${fSize}px "Plus Jakarta Sans", sans-serif`;
+                targetCtx.textAlign = 'center';
+                targetCtx.textBaseline = 'middle';
+                targetCtx.fillText(String(secVal), rcx + Math.cos(mid) * rLabel, rcy + Math.sin(mid) * rLabel);
+
+                if (c > 0) {
+                    const rDot = (R_TRIPLE_OUT * 0.82) * scale;
+                    targetCtx.fillStyle = '#ffffff';
+                    targetCtx.font = `800 ${Math.round(14 * (W / 680))}px "Plus Jakarta Sans", sans-serif`;
+                    targetCtx.fillText(`${c}x`, rcx + Math.cos(mid) * rDot, rcy + Math.sin(mid) * rDot);
+                }
+                targetCtx.restore();
+            }
+
+            [R_DOUBLE_OUT, R_DOUBLE_IN, R_TRIPLE_OUT, R_TRIPLE_IN, R_OUTER_BULL, R_INNER_BULL].forEach((rad) => {
+                targetCtx.beginPath();
+                targetCtx.arc(rcx, rcy, rad * scale, 0, Math.PI * 2);
+                targetCtx.strokeStyle = 'rgba(253, 230, 138, 0.42)';
+                targetCtx.lineWidth = 1.4;
+                targetCtx.stroke();
+            });
+
+            const c25 = counts['25'] || 0;
+            targetCtx.beginPath();
+            targetCtx.arc(rcx, rcy, R_OUTER_BULL * scale, 0, Math.PI * 2);
+            targetCtx.fillStyle = c25 > 0 ? heatColorForRatio(c25 / maxCount) : 'rgba(255, 255, 255, 0.05)';
+            targetCtx.fill();
+
+            const c50 = counts['50'] || 0;
+            targetCtx.beginPath();
+            targetCtx.arc(rcx, rcy, R_INNER_BULL * scale, 0, Math.PI * 2);
+            targetCtx.fillStyle = c50 > 0 ? '#fbbf24' : 'rgba(236, 72, 153, 0.25)';
+            targetCtx.fill();
+
+            for (let i = 0; i < Math.min(visibleCount, historyArr.length); i++) {
+                const item = historyArr[i];
+                const px = item.x * scale;
+                const py = item.y * scale;
+                const isLatest = i === visibleCount - 1;
+
+                targetCtx.save();
+                if (isLatest) {
+                    targetCtx.beginPath();
+                    targetCtx.arc(px, py, 20 * (W / 680), 0, Math.PI * 2);
+                    targetCtx.strokeStyle = '#fde68a';
+                    targetCtx.lineWidth = 3;
+                    targetCtx.stroke();
+                }
+
+                targetCtx.beginPath();
+                targetCtx.arc(px, py, (isLatest ? 8.5 : 6) * (W / 680), 0, Math.PI * 2);
+                targetCtx.fillStyle = isLatest ? '#fde68a' : '#f472b6';
+                targetCtx.fill();
+                targetCtx.lineWidth = 2;
+                targetCtx.strokeStyle = '#140812';
+                targetCtx.stroke();
+                targetCtx.restore();
+            }
+        }
+
+        function drawRadarTarget(historyArr, visibleCount, counts) {
+            renderRadarIntoContext(rctx, 680, 680, historyArr, visibleCount, counts, true);
+        }
+
+        function renderSessionTabs() {
+            sessionTabs.innerHTML = '';
+            sessionCountLabel.textContent = sessionGames.length > 1
+                ? `${sessionGames.length} parties jouées`
+                : '1 partie jouée';
+
+            sessionGames.forEach((g, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'session-tab' + (activeRecapViewKey === idx ? ' active' : '');
+                btn.textContent = `Partie #${g.gameIndex} (${g.dartsCount} fl.)`;
+                btn.addEventListener('click', () => {
+                    activeRecapViewKey = idx;
+                    renderSessionTabs();
+                    startRadarReplayAnimation();
+                });
+                sessionTabs.appendChild(btn);
+            });
+
+            if (sessionGames.length >= 1) {
+                const globalBtn = document.createElement('button');
+                globalBtn.type = 'button';
+                globalBtn.className = 'session-tab' + (activeRecapViewKey === 'global' ? ' active' : '');
+                globalBtn.textContent = 'Radar Global Session';
+                globalBtn.addEventListener('click', () => {
+                    activeRecapViewKey = 'global';
+                    renderSessionTabs();
+                    startRadarReplayAnimation();
+                });
+                sessionTabs.appendChild(globalBtn);
+            }
+        }
+
+        function startRadarReplayAnimation() {
+            if (radarAnimTimer) {
+                clearInterval(radarAnimTimer);
+                radarAnimTimer = null;
+            }
+
+            const meta = getActiveHistoryAndMeta();
+            const historyArr = meta.history;
+
+            congratsTitle.textContent = meta.title;
+            congratsDetail.textContent = meta.detail;
+            statDarts.textContent = String(meta.dartsCount);
+            statTurns.textContent = String(meta.turnsCount);
+            statBestTurn.textContent = `${meta.bestTurnScore} pts`;
+            statTopZone.textContent = '—';
+
+            radarRevealedCount = 0;
+            revealWordsSection.classList.remove('visible');
+            revealWordsBtn.disabled = true;
+            revealWordsBtn.textContent = 'Reveal du Top 5 (animation en cours...)';
+            recapStatus.textContent = '';
+
+            const total = historyArr.length;
+            if (total === 0) {
+                radarCounts = computeZoneCountsUpTo([], 0);
+                radarStepBadge.textContent = 'Radar complet';
+                radarStatusMsg.textContent = 'Aucune fléchette enregistrée';
+                drawRadarTarget([], 0, radarCounts);
+                revealWordsBtn.disabled = false;
+                revealWordsBtn.textContent = 'Reveal du Top 5 des mots';
+                return;
+            }
+
+            radarCounts = computeZoneCountsUpTo(historyArr, 0);
+            radarStepBadge.textContent = `Fléchette 0 / ${total}`;
+            radarStatusMsg.textContent = meta.isGlobal
+                ? 'Relecture globale de toute la session...'
+                : 'Relecture de la partie en cours...';
+            drawRadarTarget(historyArr, 0, radarCounts);
+
+            const intervalMs = total > 25 ? 240 : 420;
+
+            radarAnimTimer = setInterval(() => {
+                radarRevealedCount += 1;
+                const item = historyArr[radarRevealedCount - 1];
+                radarCounts = computeZoneCountsUpTo(historyArr, radarRevealedCount);
+                statTopZone.textContent = getTopZone(radarCounts);
+
+                radarStepBadge.textContent = meta.isGlobal
+                    ? `Partie #${item.gameIndex} • Tir ${radarRevealedCount}/${total}`
+                    : `Lancer #${item.turn} • Tir ${radarRevealedCount}/${total}`;
+                radarStatusMsg.textContent = `Impact sur ${item.label}`;
+                drawRadarTarget(historyArr, radarRevealedCount, radarCounts);
+
+                if (radarRevealedCount >= total) {
+                    clearInterval(radarAnimTimer);
+                    radarAnimTimer = null;
+                    radarStepBadge.textContent = meta.isGlobal ? 'Radar global complet' : 'Radar complet';
+                    radarStatusMsg.textContent = `Top zones mises en valeur (${total} fléchettes)`;
+                    revealWordsBtn.disabled = false;
+                    revealWordsBtn.textContent = 'Reveal du Top 5 des mots';
+                }
+            }, intervalMs);
+        }
+
+        function renderTop5SweetWords(counts, isGlobal) {
+            wordsGrid.innerHTML = '';
+            revealBannerTitle.textContent = isGlobal
+                ? 'Top 5 global des zones les plus touchées'
+                : 'Top 5 des zones les plus touchées sur cette partie';
+
+            const top5 = getTop5Zones(counts);
+            if (top5.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'top5-card';
+                empty.textContent = 'Aucune zone touchée sur cette sélection.';
+                wordsGrid.appendChild(empty);
+                return;
+            }
+
+            top5.forEach((entry, idx) => {
+                const card = document.createElement('div');
+                card.className = 'top5-card' + (idx === 0 ? ' rank-1' : '');
+
+                const badge = document.createElement('div');
+                badge.className = 'top5-rank';
+                badge.textContent = `#${idx + 1}`;
+
+                const body = document.createElement('div');
+                body.className = 'top5-body';
+
+                const head = document.createElement('div');
+                head.className = 'top5-head';
+
+                const tag = document.createElement('span');
+                tag.className = 'word-sector-tag';
+                tag.textContent = entry.key === '50'
+                    ? 'Zone 50 (DBull)'
+                    : (entry.key === '25' ? 'Zone 25 (Bull)' : `Zone ${entry.key}`);
+
+                const hits = document.createElement('span');
+                hits.className = 'word-hits-tag';
+                hits.textContent = `${entry.count} impact${entry.count > 1 ? 's' : ''}`;
+
+                head.appendChild(tag);
+                head.appendChild(hits);
+
+                const phrase = document.createElement('p');
+                phrase.className = 'word-phrase';
+                phrase.textContent = sweetWordsByValue[entry.key] || 'Tu es une magnifique personne.';
+
+                body.appendChild(head);
+                body.appendChild(phrase);
+                card.appendChild(badge);
+                card.appendChild(body);
+                wordsGrid.appendChild(card);
+            });
+        }
+
+        function registerCompletedGameAndShowRecap() {
+            const turnsUsed = completedTurnsLog.length || turnNumber;
+            sessionGames.push({
+                gameIndex: sessionGames.length + 1,
+                finishMode,
+                speedKey: currentSpeedKey,
+                dartsCount: totalDartsThrown,
+                turnsCount: turnsUsed,
+                turnTotals: [...validTurnTotals],
+                history: [...allThrownHistory]
+            });
+
+            activeRecapViewKey = sessionGames.length - 1;
+            gameView.style.display = 'none';
+            endRecapView.classList.add('visible');
+
+            renderSessionTabs();
+            startRadarReplayAnimation();
+        }
+
+        // --- RENDU HAUTE DÉFINITION DE LA FICHE SOUVENIR (UTILISÉE POUR L'EXPORT PHOTO MOBILE ET LE PDF) ---
+        function wrapCanvasLines(pctx, text, maxWidth) {
+            const words = String(text).split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach((w) => {
+                const test = current ? `${current} ${w}` : w;
+                if (pctx.measureText(test).width > maxWidth && current) {
+                    lines.push(current);
+                    current = w;
+                } else {
+                    current = test;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        function drawRoundedBox(pctx, x, y, w, h, r, fillStyle, strokeStyle, lineWidth = 2) {
+            pctx.save();
+            pctx.beginPath();
+            pctx.roundRect(x, y, w, h, r);
+            if (fillStyle) {
+                pctx.fillStyle = fillStyle;
+                pctx.fill();
+            }
+            if (strokeStyle) {
+                pctx.strokeStyle = strokeStyle;
+                pctx.lineWidth = lineWidth;
+                pctx.stroke();
+            }
+            pctx.restore();
+        }
+
+        function renderSouvenirCanvas() {
+            // Dimensions A4 à 150 DPI : 1240 x 1754 px
+            const PW = 1240;
+            const PH = 1754;
+            const pdfCanvas = document.createElement('canvas');
+            pdfCanvas.width = PW;
+            pdfCanvas.height = PH;
+            const pctx = pdfCanvas.getContext('2d');
+
+            const globalHist = getGlobalHistory();
+            const globalCounts = computeZoneCountsUpTo(globalHist, globalHist.length);
+            const globalTop5 = getTop5Zones(globalCounts);
+            const totalDartsAll = sessionGames.reduce((acc, g) => acc + g.dartsCount, 0);
+            const totalTurnsAll = sessionGames.reduce((acc, g) => acc + g.turnsCount, 0);
+            const bestTurnInfo = getGlobalBestTurnInfo();
+            const bestGame = sessionGames.reduce((best, g) => (!best || g.dartsCount < best.dartsCount ? g : best), null);
+            const dateStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            // 1. Fond dégradé romantique & nocturne assorti au jeu
+            const bgGrad = pctx.createLinearGradient(0, 0, PW, PH);
+            bgGrad.addColorStop(0, '#160814');
+            bgGrad.addColorStop(0.5, '#2b0e25');
+            bgGrad.addColorStop(1, '#140712');
+            pctx.fillStyle = bgGrad;
+            pctx.fillRect(0, 0, PW, PH);
+
+            const halo1 = pctx.createRadialGradient(220, 220, 20, 220, 220, 480);
+            halo1.addColorStop(0, 'rgba(236, 72, 153, 0.24)');
+            halo1.addColorStop(1, 'rgba(236, 72, 153, 0)');
+            pctx.fillStyle = halo1;
+            pctx.fillRect(0, 0, PW, PH);
+
+            const halo2 = pctx.createRadialGradient(1020, 380, 20, 1020, 380, 460);
+            halo2.addColorStop(0, 'rgba(251, 191, 36, 0.18)');
+            halo2.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            pctx.fillStyle = halo2;
+            pctx.fillRect(0, 0, PW, PH);
+
+            // Cadre doré extérieur
+            drawRoundedBox(pctx, 34, 34, PW - 68, PH - 68, 32, null, 'rgba(251, 191, 36, 0.55)', 2.5);
+            drawRoundedBox(pctx, 44, 44, PW - 88, PH - 88, 26, null, 'rgba(236, 72, 153, 0.28)', 1.2);
+
+            // 2. En-tête souvenir
+            drawRoundedBox(pctx, PW / 2 - 190, 74, 380, 42, 21, 'rgba(236, 72, 153, 0.22)', 'rgba(251, 191, 36, 0.5)', 1.5);
+            pctx.fillStyle = '#fde68a';
+            pctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+            pctx.textAlign = 'center';
+            pctx.textBaseline = 'middle';
+            pctx.fillText('CALENDRIER • CASE N°18 • SOUVENIR', PW / 2, 95);
+
+            pctx.fillStyle = '#ffffff';
+            pctx.font = '700 62px "Cormorant Garamond", Georgia, serif';
+            pctx.fillText('224 • Fléchettes 3D', PW / 2, 162);
+
+            pctx.fillStyle = '#e3b8cb';
+            pctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+            pctx.fillText(`Souvenir de ta session du ${dateStr} — Radar des impacts & Top 5 des mots doux`, PW / 2, 206);
+
+            // 3. Cartes de statistiques globales (4 cartes incluant le plus gros score de lancer de 3 fléchettes)
+            const statsCards = [
+                {
+                    label: 'RECORD LANCER (3 FL.)',
+                    value: `${bestTurnInfo.bestScore} pts`,
+                    sub: bestTurnInfo.bestDetail || 'Meilleure volée de 3 fléchettes'
+                },
+                {
+                    label: 'PARTIES & FLÉCHETTES',
+                    value: `${sessionGames.length} partie${sessionGames.length > 1 ? 's' : ''}`,
+                    sub: `${totalDartsAll} fléchettes • ${totalTurnsAll} lancers`
+                },
+                {
+                    label: 'ZONE + TOUCHÉE',
+                    value: getTopZone(globalCounts),
+                    sub: 'Sur toute la session'
+                },
+                {
+                    label: 'RECORD DE VITESSE',
+                    value: bestGame ? `${bestGame.dartsCount} fl.` : '—',
+                    sub: '224 descendus à 0'
+                }
+            ];
+
+            const cardGap = 18;
+            const totalCardsW = PW - 140;
+            const singleCardW = (totalCardsW - cardGap * 3) / 4;
+            const cardsY = 244;
+            const cardsH = 136;
+
+            statsCards.forEach((sc, idx) => {
+                const cx = 70 + idx * (singleCardW + cardGap);
+                drawRoundedBox(pctx, cx, cardsY, singleCardW, cardsH, 20, 'rgba(45, 15, 39, 0.92)', idx === 0 ? '#fde68a' : 'rgba(251, 191, 36, 0.42)', idx === 0 ? 2.2 : 1.8);
+
+                pctx.fillStyle = '#e3b8cb';
+                pctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+                pctx.textAlign = 'center';
+                pctx.fillText(sc.label, cx + singleCardW / 2, cardsY + 28);
+
+                pctx.fillStyle = '#fde68a';
+                pctx.font = '700 34px "Cormorant Garamond", Georgia, serif';
+                pctx.fillText(sc.value, cx + singleCardW / 2, cardsY + 72);
+
+                pctx.fillStyle = '#fb7185';
+                pctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                const subShort = sc.sub.length > 34 ? sc.sub.slice(0, 32) + '…' : sc.sub;
+                pctx.fillText(subShort, cx + singleCardW / 2, cardsY + 108);
+            });
+
+            // 4. Section centrale : Cible Radar Globale (gauche) + Détail des parties de la session (droite)
+            const midY = 408;
+            const midH = 598;
+
+            const leftX = 70;
+            const leftW = 580;
+            drawRoundedBox(pctx, leftX, midY, leftW, midH, 24, 'rgba(22, 8, 20, 0.92)', 'rgba(251, 191, 36, 0.45)', 2);
+
+            pctx.fillStyle = '#fde68a';
+            pctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+            pctx.textAlign = 'center';
+            pctx.fillText('RADAR GLOBAL DES ZONES TOUCHÉES', leftX + leftW / 2, midY + 36);
+
+            const offRadar = document.createElement('canvas');
+            offRadar.width = 680;
+            offRadar.height = 680;
+            const offCtx = offRadar.getContext('2d');
+            renderRadarIntoContext(offCtx, 680, 680, globalHist, globalHist.length, globalCounts, false);
+
+            const radarSize = 468;
+            pctx.drawImage(offRadar, leftX + (leftW - radarSize) / 2, midY + 56, radarSize, radarSize);
+
+            const legX = leftX + 64;
+            const legY = midY + 544;
+            const legW = leftW - 128;
+            pctx.fillStyle = '#e3b8cb';
+            pctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+            pctx.textAlign = 'left';
+            pctx.fillText('Peu touché', legX, legY + 10);
+            pctx.textAlign = 'right';
+            pctx.fillText('Très touché', legX + legW, legY + 10);
+
+            const gradBar = pctx.createLinearGradient(legX + 95, 0, legX + legW - 95, 0);
+            gradBar.addColorStop(0, 'rgba(56, 189, 248, 0.55)');
+            gradBar.addColorStop(0.5, 'rgba(236, 72, 153, 0.85)');
+            gradBar.addColorStop(1, 'rgba(251, 191, 36, 1)');
+            drawRoundedBox(pctx, legX + 95, legY + 3, legW - 190, 14, 7, gradBar, null);
+
+            // Bloc droit : Historique des parties de la session
+            const rightX = leftX + leftW + 24;
+            const rightW = PW - 70 - rightX;
+            drawRoundedBox(pctx, rightX, midY, rightW, midH, 24, 'rgba(34, 11, 30, 0.92)', 'rgba(251, 191, 36, 0.45)', 2);
+
+            pctx.fillStyle = '#fde68a';
+            pctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+            pctx.textAlign = 'left';
+            pctx.fillText('HISTORIQUE DES PARTIES', rightX + 26, midY + 36);
+
+            pctx.fillStyle = '#e3b8cb';
+            pctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+            pctx.fillText('Détail & record 3 fléchettes par partie :', rightX + 26, midY + 62);
+
+            const maxGamesShown = Math.min(sessionGames.length, 6);
+            for (let i = 0; i < maxGamesShown; i++) {
+                const g = sessionGames[i];
+                const gCounts = computeZoneCountsUpTo(g.history, g.history.length);
+                const gBest3 = getBestTurnScoreForGame(g);
+                const rowY = midY + 86 + i * 80;
+                drawRoundedBox(pctx, rightX + 22, rowY, rightW - 44, 68, 14, 'rgba(255, 255, 255, 0.05)', 'rgba(251, 191, 36, 0.28)', 1.2);
+
+                const modeLabel = g.finishMode === 'double' ? 'Finish Double' : 'Finish Simple';
+                const speedLabel = g.speedKey.charAt(0).toUpperCase() + g.speedKey.slice(1);
+
+                pctx.fillStyle = '#fde68a';
+                pctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+                pctx.textAlign = 'left';
+                pctx.fillText(`Partie #${g.gameIndex} • ${modeLabel} (${speedLabel})`, rightX + 38, rowY + 26);
+
+                pctx.fillStyle = '#fff5f9';
+                pctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+                pctx.fillText(`${g.dartsCount} fl. • Max 3 fl. : ${gBest3} pts • Top : ${getTopZone(gCounts)}`, rightX + 38, rowY + 50);
+            }
+
+            if (sessionGames.length > 6) {
+                pctx.fillStyle = '#fb7185';
+                pctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+                pctx.fillText(`+ ${sessionGames.length - 6} autre(s) partie(s) incluse(s) dans le radar global`, rightX + 26, midY + midH - 18);
+            }
+
+            // 5. Section basse : Top 5 des zones les plus touchées & leurs petits mots doux
+            const botY = 1034;
+            const botH = 610;
+            drawRoundedBox(pctx, 70, botY, PW - 140, botH, 26, 'rgba(40, 13, 35, 0.95)', 'rgba(251, 191, 36, 0.65)', 2.2);
+
+            pctx.fillStyle = '#fde68a';
+            pctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+            pctx.textAlign = 'center';
+            pctx.fillText('TOP 5 DES ZONES LES PLUS TOUCHÉES & TES PETITS MOTS RÉVÉLÉS', PW / 2, botY + 42);
+
+            if (globalTop5.length === 0) {
+                pctx.fillStyle = '#e3b8cb';
+                pctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+                pctx.fillText('Aucune zone enregistrée sur cette session.', PW / 2, botY + 120);
+            } else {
+                globalTop5.forEach((entry, idx) => {
+                    const itemY = botY + 72 + idx * 102;
+                    const isFirst = idx === 0;
+                    drawRoundedBox(
+                        pctx,
+                        98,
+                        itemY,
+                        PW - 196,
+                        88,
+                        16,
+                        isFirst ? 'rgba(251, 191, 36, 0.14)' : 'rgba(255, 255, 255, 0.05)',
+                        isFirst ? '#fde68a' : 'rgba(251, 191, 36, 0.34)',
+                        isFirst ? 2.2 : 1.3
+                    );
+
+                    pctx.save();
+                    pctx.beginPath();
+                    pctx.arc(142, itemY + 44, 22, 0, Math.PI * 2);
+                    const badgeGrad = pctx.createLinearGradient(120, itemY + 22, 164, itemY + 66);
+                    badgeGrad.addColorStop(0, '#e11d48');
+                    badgeGrad.addColorStop(0.5, '#ec4899');
+                    badgeGrad.addColorStop(1, '#fbbf24');
+                    pctx.fillStyle = badgeGrad;
+                    pctx.fill();
+                    pctx.fillStyle = '#ffffff';
+                    pctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+                    pctx.textAlign = 'center';
+                    pctx.textBaseline = 'middle';
+                    pctx.fillText(`#${idx + 1}`, 142, itemY + 45);
+                    pctx.restore();
+
+                    const zName = entry.key === '50'
+                        ? 'Zone 50 (Double Bull)'
+                        : (entry.key === '25' ? 'Zone 25 (Bull)' : `Zone ${entry.key}`);
+
+                    pctx.fillStyle = '#fde68a';
+                    pctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+                    pctx.textAlign = 'left';
+                    pctx.textBaseline = 'alphabetic';
+                    pctx.fillText(zName, 184, itemY + 34);
+
+                    const impactTxt = `${entry.count} impact${entry.count > 1 ? 's' : ''}`;
+                    drawRoundedBox(pctx, PW - 255, itemY + 14, 130, 28, 14, 'rgba(236, 72, 153, 0.25)', 'rgba(251, 113, 133, 0.55)', 1.2);
+                    pctx.fillStyle = '#fda4af';
+                    pctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+                    pctx.textAlign = 'center';
+                    pctx.fillText(impactTxt, PW - 190, itemY + 33);
+
+                    const phrase = sweetWordsByValue[entry.key] || 'Tu es une magnifique personne.';
+                    pctx.fillStyle = '#ffffff';
+                    pctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+                    pctx.textAlign = 'left';
+                    const wrapped = wrapCanvasLines(pctx, `« ${phrase} »`, PW - 330);
+                    pctx.fillText(wrapped[0] || '', 184, itemY + 67);
+                });
+            }
+
+            // 6. Pied de page souvenir
+            pctx.fillStyle = '#e3b8cb';
+            pctx.font = 'italic 600 20px "Cormorant Garamond", Georgia, serif';
+            pctx.textAlign = 'center';
+            pctx.fillText('Un petit souvenir de ta partie de fléchettes 224 • Case n°18', PW / 2, 1682);
+
+            return pdfCanvas;
+        }
+
+        function buildIllustratedSouvenirPdfBlob() {
+            const pdfCanvas = renderSouvenirCanvas();
+            const PW = pdfCanvas.width;
+            const PH = pdfCanvas.height;
+
+            const jpegDataUrl = pdfCanvas.toDataURL('image/jpeg', 0.94);
+            const base64Data = jpegDataUrl.split(',')[1];
+            const binaryStr = atob(base64Data);
+            const imgBytes = new Uint8Array(binaryStr.length);
+            for (let i = 0; i < binaryStr.length; i++) {
+                imgBytes[i] = binaryStr.charCodeAt(i);
+            }
+
+            const encoder = new TextEncoder();
+            const chunks = [];
+            let byteOffset = 0;
+            const offsets = [0];
+
+            function pushStr(s) {
+                const b = encoder.encode(s);
+                chunks.push(b);
+                byteOffset += b.length;
+            }
+
+            function pushBytes(b) {
+                chunks.push(b);
+                byteOffset += b.length;
+            }
+
+            pushStr('%PDF-1.4\n');
+
+            offsets.push(byteOffset);
+            pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+
+            offsets.push(byteOffset);
+            pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n');
+
+            offsets.push(byteOffset);
+            pushStr('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 4 0 R /Resources << /XObject << /Im1 5 0 R >> >> >> endobj\n');
+
+            const contentStream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im1 Do\nQ\n';
+            offsets.push(byteOffset);
+            pushStr(`4 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}endstream endobj\n`);
+
+            offsets.push(byteOffset);
+            pushStr(`5 0 obj << /Type /XObject /Subtype /Image /Width ${PW} /Height ${PH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >> stream\n`);
+            pushBytes(imgBytes);
+            pushStr('\nendstream endobj\n');
+
+            const xrefPos = byteOffset;
+            pushStr(`xref\n0 ${offsets.length}\n`);
+            pushStr('0000000000 65535 f \n');
+            for (let i = 1; i < offsets.length; i++) {
+                pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+            }
+            pushStr(`trailer << /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+            return new Blob(chunks, { type: 'application/pdf' });
+        }
+
+        function openSouvenirPhotoFlow() {
+            const souvenirCanvas = renderSouvenirCanvas();
+            const pngDataUrl = souvenirCanvas.toDataURL('image/png');
+            photoPreviewImg.src = pngDataUrl;
+            photoModal.classList.add('open');
+
+            souvenirCanvas.toBlob(async (blob) => {
+                if (!blob) return;
+                latestSouvenirBlob = blob;
+                const fileName = `souvenir-flechettes-224-case18.png`;
+                const file = new File([blob], fileName, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Souvenir Fléchettes 224 • Case n°18',
+                            text: 'Mon récapitulatif de fléchettes 224'
+                        });
+                        recapStatus.textContent = 'Image souvenir partagée / enregistrée dans Photos !';
+                        return;
+                    } catch (err) {
+                        // L'utilisateur a annulé le menu de partage ou utilise l'appui long sur l'image affichée
+                    }
+                }
+
+                // Déclenche aussi le téléchargement direct sur navigateur desktop / Android
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                recapStatus.textContent = 'Aperçu photo ouvert (appui long sur l’image pour enregistrer dans Photos).';
+            }, 'image/png');
+        }
+
+        function resetEntireGame() {
+            if (turnBannerTimer) {
+                clearTimeout(turnBannerTimer);
+                turnBannerTimer = null;
+            }
+            if (radarAnimTimer) {
+                clearInterval(radarAnimTimer);
+                radarAnimTimer = null;
+            }
+            remaining = 224;
+            turnStartRemaining = 224;
+            turnNumber = 1;
+            totalDartsThrown = 0;
+            currentTurnDarts = [];
+            activeDartsOnBoard = [];
+            flyingDart = null;
+            turnBanner = null;
+            completedTurnsLog = [];
+            validTurnTotals = [];
+            allThrownHistory = [];
+            gameWon = false;
+            gaugeStep = 'g1';
+            lockedY = null;
+            lockedX = null;
+            g1Val = 0.5;
+            g2Val = 0.5;
+
+            updateFinishModeUI();
+            updateScoreDisplay();
+            lastHitEl.textContent = '—';
+            actionBtn.textContent = 'Bloquer jauge 1/2 (haut/bas)';
+            aimHintEl.textContent = 'Jauge 1/2 (haut/bas) : clique pour bloquer la ligne horizontale.';
+            updateTurnSlotsDom();
+            updateTurnCounterDom();
+            renderThrowsStrip();
+
+            endRecapView.classList.remove('visible');
+            revealWordsSection.classList.remove('visible');
+            photoModal.classList.remove('open');
+            gameView.style.display = 'flex';
+            draw3DDartboard();
+        }
+
+        document.querySelectorAll('.speed-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                const key = pill.getAttribute('data-speed');
+                if (!levelSpeeds[key]) return;
+                currentSpeedKey = key;
+                document.querySelectorAll('.speed-pill').forEach((p) => {
+                    p.classList.toggle('active', p.getAttribute('data-speed') === key);
+                });
+            });
+        });
+
+        document.querySelectorAll('.finish-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                const mode = pill.getAttribute('data-finish');
+                if (mode !== 'double' && mode !== 'simple') return;
+                finishMode = mode;
+                document.querySelectorAll('.finish-pill').forEach((p) => {
+                    p.classList.toggle('active', p.getAttribute('data-finish') === mode);
+                });
+                updateFinishModeUI();
+                if (!gameWon && currentTurnDarts.length === 0 && totalDartsThrown === 0) {
+                    resetEntireGame();
+                } else if (!gameWon) {
+                    aimHintEl.textContent = finishMode === 'double'
+                        ? `Reste ${remaining} — finish double requis (pas de reste 1).`
+                        : `Reste ${remaining} — finish simple actif (reste 1 autorisé).`;
+                }
+            });
+        });
+
+        canvas.addEventListener('click', handleGaugeClick);
+        actionBtn.addEventListener('click', handleGaugeClick);
+        resetBtn.addEventListener('click', resetEntireGame);
+        replayBtn.addEventListener('click', resetEntireGame);
+        replayRadarAnimBtn.addEventListener('click', startRadarReplayAnimation);
+
+        revealWordsBtn.addEventListener('click', () => {
+            if (revealWordsBtn.disabled) return;
+            const meta = getActiveHistoryAndMeta();
+            const finalCounts = computeZoneCountsUpTo(meta.history, meta.history.length);
+            renderTop5SweetWords(finalCounts, meta.isGlobal);
+            revealWordsSection.classList.add('visible');
+            recapStatus.textContent = 'Top 5 des mots doux révélé !';
+            revealWordsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        savePhotoBtn.addEventListener('click', openSouvenirPhotoFlow);
+
+        sharePhotoNativeBtn.addEventListener('click', async () => {
+            if (!latestSouvenirBlob) return;
+            const file = new File([latestSouvenirBlob], 'souvenir-flechettes-224-case18.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Souvenir Fléchettes 224 • Case n°18'
+                    });
+                    recapStatus.textContent = 'Image souvenir enregistrée / partagée !';
+                    return;
+                } catch (e) {}
+            }
+            const url = URL.createObjectURL(latestSouvenirBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'souvenir-flechettes-224-case18.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        });
+
+        closePhotoModalBtn.addEventListener('click', () => {
+            photoModal.classList.remove('open');
+        });
+
+        downloadPdfBtn.addEventListener('click', () => {
+            const blob = buildIllustratedSouvenirPdfBlob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `souvenir-case-18-flechettes-224-${sessionGames.length}-parties.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            recapStatus.textContent = 'PDF souvenir illustré téléchargé !';
+        });
+
+        updateFinishModeUI();
+        updateScoreDisplay();
+        updateTurnSlotsDom();
+        updateTurnCounterDom();
+        renderThrowsStrip();
+        draw3DDartboard();
+        requestAnimationFrame(loop);
+    </script>
+</body>
+</html>
